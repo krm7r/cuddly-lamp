@@ -21,6 +21,7 @@ jobs:
 
           if [ -n "$ZIP_FILE" ]; then
             echo "📦 Found ZIP: $ZIP_FILE"
+            rm -rf _extracted
             mkdir -p _extracted
             unzip -oq "$ZIP_FILE" -d _extracted
             echo "Extracted contents:"
@@ -54,7 +55,7 @@ jobs:
 
       - name: Build Debug APK
         working-directory: ${{ steps.find_proj.outputs.dir }}
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Verify APK
         run: |
